@@ -5941,3 +5941,154 @@ html:has(.cs-sticky-nav--rail) .case-study-main > .cs-section[id] {
     gap: 0.6rem;
   }
 }
+
+/* ---------- RiVirtual fidelity zoom viewer (low-fi / hi-fi grids only) ---------- */
+.fz-card,
+.fz-card img {
+  cursor: url("../assets/cursors/binoculars.png") 16 19,
+          url("../assets/cursors/binoculars.svg") 16 19,
+          zoom-in;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+  .fz-card,
+  .fz-card img {
+    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 19,
+            url("../assets/cursors/binoculars.png") 16 19,
+            zoom-in;
+  }
+}
+
+.fz-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  background: rgba(14, 14, 18, 0.96);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+.fz-viewer.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.fz-stage {
+  position: absolute;
+  inset: calc(var(--letterbox-h) + 8px) 0 calc(var(--letterbox-h) + 64px) 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: url("../assets/cursors/binoculars.png") 16 19,
+          url("../assets/cursors/binoculars.svg") 16 19,
+          zoom-in;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+  .fz-stage {
+    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 19,
+            url("../assets/cursors/binoculars.png") 16 19,
+            zoom-in;
+  }
+}
+.fz-viewer.is-zoomed .fz-stage {
+  cursor: url("../assets/cursors/binoculars.png") 16 19,
+          url("../assets/cursors/binoculars.svg") 16 19,
+          zoom-out;
+}
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+  .fz-viewer.is-zoomed .fz-stage {
+    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 19,
+            url("../assets/cursors/binoculars.png") 16 19,
+            zoom-out;
+  }
+}
+
+.fz-img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  max-width: none;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  transform-origin: 0 0;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+.fz-img.fz-animate { transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.fz-toolbar {
+  position: absolute;
+  top: calc(var(--letterbox-h) + 12px);
+  right: 1.25rem;
+  display: flex;
+  gap: 0.6rem;
+  z-index: 2;
+}
+.fz-btn {
+  height: 44px;
+  min-width: 44px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 20, 28, 0.78);
+  color: #f7f4ef;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.fz-zoom-toggle { padding: 0 1.1rem; letter-spacing: 0.02em; }
+.fz-close { width: 44px; font-size: 1.6rem; line-height: 1; }
+.fz-btn:hover { background: rgba(196, 165, 116, 0.35); }
+.fz-btn:focus-visible { outline: 2px solid #c4a574; outline-offset: 2px; }
+
+.fz-caption,
+.fz-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  margin: 0;
+  padding: 0 1rem;
+}
+.fz-caption {
+  bottom: calc(var(--letterbox-h) + 34px);
+  color: rgba(250, 248, 245, 0.85);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+}
+.fz-hint {
+  bottom: calc(var(--letterbox-h) + 12px);
+  color: rgba(250, 248, 245, 0.55);
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+.fz-viewer.is-zoomed .fz-caption,
+.fz-viewer.is-zoomed .fz-hint {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  background: rgba(20, 20, 28, 0.72);
+  border-radius: 14px;
+  padding: 2px 12px;
+}
+
+@media (max-width: 600px) {
+  .fz-stage { inset: calc(var(--letterbox-h) + 64px) 0 calc(var(--letterbox-h) + 60px) 0; }
+  .fz-toolbar { right: 0.75rem; top: calc(var(--letterbox-h) + 10px); }
+  .fz-caption { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fz-viewer, .fz-img { transition: none; }
+}
