@@ -6094,3 +6094,22 @@ html:has(.cs-sticky-nav--rail) .case-study-main > .cs-section[id] {
 @media (prefers-reduced-motion: reduce) {
   .fz-viewer, .fz-img { transition: none; }
 }
+
+.ba-compare__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ba-stack__label {
+  display: block;
+  margin: 0 0 0.65rem;
+}
+
+.ba-compare--hero .ba-compare__stack .ba-panel img {
+  max-height: none;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+}
