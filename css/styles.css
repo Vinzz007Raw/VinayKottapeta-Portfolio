@@ -5945,15 +5945,15 @@ html:has(.cs-sticky-nav--rail) .case-study-main > .cs-section[id] {
 /* ---------- RiVirtual fidelity zoom viewer (low-fi / hi-fi grids only) ---------- */
 .fz-card,
 .fz-card img {
-  cursor: url("../assets/cursors/binoculars.png") 16 19,
-          url("../assets/cursors/binoculars.svg") 16 19,
+  cursor: url("../assets/cursors/binoculars.png") 16 16,
+          url("../assets/cursors/binoculars.svg") 16 16,
           zoom-in;
 }
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
   .fz-card,
   .fz-card img {
-    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 19,
-            url("../assets/cursors/binoculars.png") 16 19,
+    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 16,
+            url("../assets/cursors/binoculars.png") 16 16,
             zoom-in;
   }
 }
@@ -5979,26 +5979,26 @@ html:has(.cs-sticky-nav--rail) .case-study-main > .cs-section[id] {
   inset: calc(var(--letterbox-h) + 8px) 0 calc(var(--letterbox-h) + 64px) 0;
   overflow: hidden;
   touch-action: none;
-  cursor: url("../assets/cursors/binoculars.png") 16 19,
-          url("../assets/cursors/binoculars.svg") 16 19,
+  cursor: url("../assets/cursors/binoculars.png") 16 16,
+          url("../assets/cursors/binoculars.svg") 16 16,
           zoom-in;
 }
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
   .fz-stage {
-    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 19,
-            url("../assets/cursors/binoculars.png") 16 19,
+    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 16,
+            url("../assets/cursors/binoculars.png") 16 16,
             zoom-in;
   }
 }
 .fz-viewer.is-zoomed .fz-stage {
-  cursor: url("../assets/cursors/binoculars.png") 16 19,
-          url("../assets/cursors/binoculars.svg") 16 19,
+  cursor: url("../assets/cursors/binoculars.png") 16 16,
+          url("../assets/cursors/binoculars.svg") 16 16,
           zoom-out;
 }
 @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
   .fz-viewer.is-zoomed .fz-stage {
-    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 19,
-            url("../assets/cursors/binoculars.png") 16 19,
+    cursor: -webkit-image-set(url("../assets/cursors/binoculars-64.png") 2x) 16 16,
+            url("../assets/cursors/binoculars.png") 16 16,
             zoom-out;
   }
 }
