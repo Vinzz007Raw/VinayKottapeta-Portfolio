@@ -4248,6 +4248,7 @@ html:has(.cs-sticky-nav--rail) .case-study-main > .cs-section[id] {
   z-index: 2;
   border-right: 2px solid var(--bg-cream);
   box-shadow: 2px 0 12px rgba(14, 14, 18, 0.15);
+  background: #f7f8f6;
 }
 
 .ba-slider__img--after {
@@ -4255,8 +4256,9 @@ html:has(.cs-sticky-nav--rail) .case-study-main > .cs-section[id] {
   top: 0;
   left: 0;
   max-width: none;
-  height: 100%;
-  object-fit: cover;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
   object-position: left top;
   filter: saturate(1.05);
 }
